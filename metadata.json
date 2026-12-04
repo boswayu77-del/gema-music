@@ -1,0 +1,6 @@
+{
+  "name": "GemaMusic",
+  "description": "Streaming musik tanpa login bergaya Apple Music dengan desain glassmorphism, latar blur dinamis, dan lirik tersinkronisasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

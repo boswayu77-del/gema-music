@@ -1,0 +1,18 @@
+name: gema_music_example
+description: Gema Music Flutter app demonstrating gema_dynamic_island_player plugin.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.19.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.2.3
+  gema_dynamic_island_player:
+    path: flutter-plugins/gema_dynamic_island_player
+
+flutter:
+  uses-material-design: true

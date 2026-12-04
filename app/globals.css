@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    color-scheme: dark;
+    background-color: #0b0b0e;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Refined minimal scrollbars for dark glass surfaces */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.26);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
+  }
+
+  /* Featherlight optical Liquid Glass for scrollable cards & shelves (zero backdrop-blur GPU jank) */
+  .glass-surface {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.035) 52%,
+      rgba(255, 255, 255, 0.055) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  .glass-surface-hover:hover {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(255, 255, 255, 0.055) 55%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Real GPU-composited Liquid Glass reserved strictly for floating chrome bars (max 3-4 layers) */
+  .glass-chrome {
+    background: linear-gradient(
+      180deg,
+      rgba(34, 34, 44, 0.72) 0%,
+      rgba(19, 19, 26, 0.84) 100%
+    );
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 14px 40px rgba(0, 0, 0, 0.48);
+  }
+
+  /* Long ranked lists (Top 100): skip layout/paint for off-screen rows */
+  .cv-row {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 68px;
+  }
+
+  /* Horizontal shelves: native momentum scroll that never hijacks vertical page scroll */
+  .rail {
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  /* Tactile press feedback — transform only (compositor, zero repaint) */
+  .press {
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .press:active {
+    transform: scale(0.965);
+  }
+
+  /* Cover zoom on hover — only on devices that really hover (no sticky hover on touch) */
+  @media (hover: hover) {
+    .cover-zoom img {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cover-zoom:hover img {
+      transform: scale(1.045);
+    }
+  }
+
+  /* Staggered entrance (opacity + transform only). Set --i on the element. */
+  .rise-in {
+    animation: riseIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  /* Scroll-driven reveal for shelves below the fold (pure CSS, no JS observers) */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: riseIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+
+  /* Now-playing equalizer bars (transform only) */
+  .eq-bar {
+    transform-origin: bottom;
+    animation: eqBounce 0.9s ease-in-out infinite;
+  }
+  .eq-bar:nth-child(2) {
+    animation-delay: -0.35s;
+  }
+  .eq-bar:nth-child(3) {
+    animation-delay: -0.7s;
+  }
+
+  .lyrics-mask {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 86%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 12%,
+      black 86%,
+      transparent 100%
+    );
+  }
+}
+
+@keyframes ambientDriftA {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1.16);
+  }
+  50% {
+    transform: translate3d(2.5%, -1.5%, 0) scale(1.2);
+  }
+}
+
+.animate-ambient-a {
+  animation: ambientDriftA 28s ease-in-out infinite;
+}
+
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes playerBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-a,
+  .rise-in,
+  .reveal,
+  .eq-bar,
+  .player-breathe {
+    animation: none !important;
+  }
+  .press,
+  .cover-zoom img {
+    transition: none !important;
+  }
+}
+

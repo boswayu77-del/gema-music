@@ -1,0 +1,27 @@
+name: gema_dynamic_island_player
+description: >-
+  Flutter Music Player + Liquid Glass Dynamic Island plugin for Gema Music
+  with native Kotlin Android Media3 ExoPlayer, Foreground Service, MediaSession,
+  Lock Screen controls, and Notification Media Controls.
+version: 1.0.0
+homepage: https://gemamusic.app
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.19.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.gemamusic.dynamicisland
+        pluginClass: GemaDynamicIslandPlayerPlugin
